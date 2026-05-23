@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: paranoid-oauth2-client
+  security:
+    oauth2:
+      # OAuth Client configuration - this is what we will use for login.
+      client:
+        registration:
+          keycloak:
+            client-id: your-client-id
+            client-secret: your-client-secret
+            authorization-grant-type: authorization_code
+            scope: openid
+        provider:
+          keycloak:
+            issuer-uri: path/to/issuer/uri
+      # OAuth Resource Server configuration - this is here just so we can have an instance of OpaqueTokenInspector.
+      resourceserver:
+        opaquetoken:
+          introspection-uri: path/to/introspection/uri
+          client-id: your-client-id
+          client-secret: your-client-secret
